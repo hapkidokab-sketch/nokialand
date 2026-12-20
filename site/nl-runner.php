@@ -1,6 +1,6 @@
 /* موقت — ابزار اجرای یک‌باره تتیس برای ویرایش داده المنتور. بعد از استفاده حذف شود. */
 add_action('admin_init', function () {
-	if (!isset($_GET['tetis_run']) || $_GET['tetis_run'] !== 'nl20261220' || !current_user_can('manage_options')) {
+	if (!isset($_GET['tetis_run']) || $_GET['tetis_run'] !== 'nl20261220b' || !current_user_can('manage_options')) {
 		return;
 	}
 	$do = isset($_GET['do']) ? sanitize_key($_GET['do']) : '';
@@ -27,7 +27,7 @@ add_action('admin_init', function () {
 		unset($el);
 	};
 	$save = function ($id, $raw, $data) {
-		$bk = 'tetis_bak_elementor_' . $id . '_20261220';
+		$bk = 'tetis_bak_elementor_' . $id . '_20261220b';
 		if (get_option($bk, null) === null) {
 			add_option($bk, $raw, '', 'no');
 		}
@@ -56,6 +56,19 @@ add_action('admin_init', function () {
 			);
 		});
 		$out['els'] = $list;
+	} elseif ($do === 'acc') {
+		$log = array();
+		$walk($data, function (&$el) use (&$log) {
+			if ($el['id'] !== '3cd69d31' || !isset($el['settings']['editor'])) {
+				return;
+			}
+			$h = $el['settings']['editor'];
+			$h = preg_replace('~<section class="band">\s*<div class="promo">\s*<h2>لوازم جانبی نوکیا</h2>.*?</section>~su', "\n[nl_acc_rail]\n", $h, 1, $c1);
+			$log = array('acc_replaced' => $c1, 'sc' => substr_count($h, '[nl_acc_rail]'));
+			$el['settings']['editor'] = $h;
+		});
+		$out['log'] = $log;
+		if (!empty($log['acc_replaced'])) { $out['backup'] = $save($id, $raw, $data); $out['saved'] = true; } else { $out['saved'] = false; }
 	} elseif ($do === 'home') {
 		$log = array();
 		$walk($data, function (&$el) use (&$log) {
