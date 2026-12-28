@@ -2,6 +2,16 @@
 
 جدیدترین بالا. هر تغییر روی سایت: چه چیزی، قبل، بعد، تأیید کاربر، نتیجه‌ی بررسی.
 
+## 2026-12-28 (عصر) — بررسی کامل خطاهای Search Console (فقط خواندنی)
+
+- Pages: ایندکس ۱۵۷، ایندکس‌نشده ۴۸۶. Alternate canonical ۲۸۴ (همه پارامتر فیلتر shop/category و login-signup؛ طبیعی). noindex ۸۲ (cart، checkout، remove_item، my-account، author، wp-login؛ عمدی) — به‌جز `/تست/` و `/order-tracking-2/` که صفحه اضافی‌اند.
+- 404 (۲۶): ۲۴ تا `*/nokialand.net/login` (لینک نسبی خراب قدیمی؛ در HTML فعلی دیده نشد، احتمالاً با هدر جدید رفته) + `/obtaining-the-representation-of-nokialand/` (هنوز از منوی وودمارت، آیتم‌های 10002 و 10003 «نمایندگی‌های نوکیالند/نمایندگی‌ها»، در همه صفحه‌ها ۴ بار لینک می‌شود) + `/category/دسته‌بندی-نشده/`.
+- Discovered not indexed (۱۸، هرگز خزیده نشده): محصولات hope-b86، hope-k31، hope-k32tv، 8210-4g، 110-2023، 125-mobile، 235-2024، 3210-2024، 5130، n73 + مقالات a-phone-priced-at-5-million-tomans، buy-a-classic-nokia-phone، buy-nokia-push-button-accessories، differences-between-android-and-ios، history-nokia-phone-operating-systems، nokia-brand-story، phone-care-tips.
+- Crawled not indexed (۵۱): بیشتر /feed/ (۲۵+)، cart و add-to-cart، صفحات shop/category؛ به‌علاوه چند مقاله راهنمای خرید.
+- Duplicate without canonical ۳ (همه /feed/ محصول)، Google chose different canonical ۱ (/nokia-against-other-brands/)، redirect ۲۱ (login-signup، /shop، /order-track بدون اسلش؛ طبیعی).
+- سالم: Manual actions و Security بدون مشکل؛ HTTPS ۸۵ صفحه بدون مشکل؛ Breadcrumbs ۱۱ و Review snippets ۱۸۰ بدون خطا؛ Product snippets ۴۸ و Merchant listings ۲۲ بدون خطای بحرانی. هشدارها: hasMerchantReturnPolicy، shippingDetails، validFrom، category نامعتبر، نبود gtin/brand (هر کدام ۲۲)؛ aggregateRating/review (۱۶).
+- Sitemap: sitemap_index.xml موفق، آخرین خواندن 2026-12-28، ۱۶۲ URL. CWV: داده کافی نیست. Crawl stats ۹۰ روز: ۸.۷۲K درخواست، میانگین پاسخ ۱.۰۳ ثانیه، ۹۸٪ کد 200؛ Host status «مشکل در گذشته»؛ افت خزش حدود ۵ تا ۸ دسامبر.
+
 ## 2026-12-28 — سئوی محصولات + درخواست ایندکس (درخواست کاربر)
 
 - داده GSC (۳ ماه، صفحات /product/): پرنمایش‌ها نوکیا 800 (۴۹۴ Imp، پوزیشن ۹)، 1280 (۳۴۸، ۱۱.۲)، 3310 (۲۸۹، ۸.۸)، 1208 (۱۷۹، ۱۰.۵)، 215 4G، 8000 4G، 210 4G. نمایش 1200 و 230 از کوئری برند «نوکیا لند» است (sitelink)؛ کاری نشد. الگو: «نوکیا X» پوزیشن ۸–۱۰ ولی «گوشی موبایل نوکیا X» ۲۰–۴۰.
